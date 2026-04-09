@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum AssessmentStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Candidate {
+  id          String       @id @default(cuid())
+  name        String
+  email       String?      @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  assessments Assessment[]
+}
+
+model Assessment {
+  id                    String               @id @default(cuid())
+  token                 String               @unique
+  status                AssessmentStatus     @default(NOT_STARTED)
+  candidateId           String
+  candidate             Candidate            @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  responses             AssessmentResponse[]
+  result                AssessmentResult?
+  internalReviewerName  String?
+  internalReviewerEmail String?
+  sentAt                DateTime?
+  startedAt             DateTime?
+  completedAt           DateTime?
+  expiresAt             DateTime?
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+
+  @@index([candidateId])
+  @@index([status])
+}
+
+model AssessmentResponse {
+  id                  String     @id @default(cuid())
+  assessmentId        String
+  assessment          Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  questionId          String
+  selectedOptionId    String
+  selectedOptionLabel String?
+  selectedOptionIndex Int?
+  scorePlaceholder    Float?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  @@unique([assessmentId, questionId])
+  @@index([assessmentId])
+}
+
+model AssessmentResult {
+  id                 String     @id @default(cuid())
+  assessmentId       String     @unique
+  assessment         Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  overallScore       Float?
+  maturityLevel      String?
+  confidence         Float?
+  summary            String?
+  dimensionBreakdown Json?
+  riskMarkers        Json?
+  followUpPrompts    Json?
+  calculatedAt       DateTime?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+}

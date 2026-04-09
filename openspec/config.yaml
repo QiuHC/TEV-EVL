@@ -1,0 +1,17 @@
+schema: spec-driven
+
+context: |
+  Project: Interview Evaluation
+  Status: bootstrap / initial setup
+  Workflow: OpenSpec for spec-driven changes, guided by project-level AGENTS.md
+  Tooling: local OpenSpec CLI via npm devDependency
+  Language preference: Chinese for collaboration, English for code/spec identifiers
+
+rules:
+  proposal:
+    - State why the change is needed.
+    - List scope, non-goals, and affected areas when relevant.
+  design:
+    - Capture technical approach and tradeoffs for architecture or cross-file changes.
+  tasks:
+    - Break work into small, testable, ordered steps.
