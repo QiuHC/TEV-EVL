@@ -11,16 +11,16 @@ type ClassifyLevelInput = {
 };
 
 function getBaseLevel(overallScore: number): MaturityLevelLabel {
-  if (overallScore < 30) {
+  if (overallScore < 70) {
     return 'AI观察者';
   }
-  if (overallScore < 50) {
+  if (overallScore < 80) {
     return 'AI尝试者';
   }
-  if (overallScore < 70) {
+  if (overallScore < 90) {
     return 'AI使用者';
   }
-  if (overallScore < 85) {
+  if (overallScore < 95) {
     return 'AI协作者';
   }
   return 'AI原住民';
@@ -39,23 +39,7 @@ function getWeakDimensionPenalty(
   >,
 ) {
   const weakestScore = Math.min(...Object.values(dimensionScores));
-  const aiCognitionScore = dimensionScores.aiCognition;
-  const professionalScore = dimensionScores.professional;
-  let penalty = 0;
-
-  if (weakestScore < 30) {
-    penalty += 1;
-  }
-
-  if (aiCognitionScore < 35 || professionalScore < 35) {
-    penalty += 1;
-  }
-
-  if (aiCognitionScore < 50 || professionalScore < 50) {
-    penalty += 1;
-  }
-
-  return Math.min(penalty, 3);
+  return weakestScore < 5 ? 1 : 0;
 }
 
 function getCriticalRiskPenalty(
