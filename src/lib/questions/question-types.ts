@@ -1,8 +1,8 @@
 export const assessmentDimensions = [
-  'interest',
-  'cognition',
-  'application',
-  'creation',
+  'humanCollaboration',
+  'professional',
+  'aiCognition',
+  'aiThinking',
 ] as const;
 
 export type AssessmentDimension = (typeof assessmentDimensions)[number];

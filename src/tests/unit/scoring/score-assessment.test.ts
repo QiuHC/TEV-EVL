@@ -5,45 +5,45 @@ import { type QuestionDefinition } from '../../../lib/questions/question-types';
 
 const weightedQuestions: QuestionDefinition[] = [
   {
-    id: 'interest-01',
-    dimension: 'interest',
-    dimensionWeights: [{ dimension: 'interest', weight: 1 }],
-    prompt: '你会在日常工作中主动关注新的 AI 工具吗？',
+    id: 'ai-thinking-01',
+    dimension: 'aiThinking',
+    dimensionWeights: [{ dimension: 'aiThinking', weight: 1 }],
+    prompt: '当前阶段你最该先确认什么？',
     options: [
-      { id: 'a', label: '几乎不会主动关注', score: 1 },
-      { id: 'b', label: '偶尔听到时会了解一下', score: 2 },
-      { id: 'c', label: '会持续关注并尝试', score: 3 },
-      { id: 'd', label: '会主动跟进并分享给团队', score: 4 },
+      { id: 'a', label: '先做最稳的拆解', score: 4 },
+      { id: 'b', label: '先试跑一版答案', score: 2 },
+      { id: 'c', label: '先看表达效果', score: 1 },
+      { id: 'd', label: '先扩大覆盖范围', score: 3 },
     ],
   },
   {
-    id: 'application-01',
-    dimension: 'application',
+    id: 'professional-01',
+    dimension: 'professional',
     dimensionWeights: [
-      { dimension: 'application', weight: 0.75 },
-      { dimension: 'interest', weight: 0.25 },
+      { dimension: 'professional', weight: 0.75 },
+      { dimension: 'aiThinking', weight: 0.25 },
     ],
-    prompt: '你会如何把 AI 用到信息整理和复盘里？',
+    prompt: '这份材料当前更适合拿来做什么？',
     options: [
-      { id: 'a', label: '基本不用', score: 1 },
-      { id: 'b', label: '只在别人要求时尝试', score: 2 },
-      { id: 'c', label: '会自己找场景使用', score: 3 },
-      { id: 'd', label: '会设计成固定工作流', score: 4 },
+      { id: 'a', label: '当作讨论稿', score: 4 },
+      { id: 'b', label: '直接做定论', score: 1 },
+      { id: 'c', label: '补表达后提交', score: 2 },
+      { id: 'd', label: '全部推翻重做', score: 3 },
     ],
   },
   {
-    id: 'application-02',
-    dimension: 'application',
-    dimensionWeights: [{ dimension: 'application', weight: 1 }],
-    prompt: '你是否会对 AI 生成内容进行复核？',
+    id: 'human-collab-01',
+    dimension: 'humanCollaboration',
+    dimensionWeights: [{ dimension: 'humanCollaboration', weight: 1 }],
+    prompt: '协作流程里最不能删掉哪一层？',
     options: [
-      { id: 'a', label: '大多直接照用', score: 1 },
-      { id: 'b', label: '只在明显出错时检查', score: 2 },
-      { id: 'c', label: '会做基础核对', score: 3 },
-      { id: 'd', label: '会按场景做系统复核', score: 4 },
+      { id: 'a', label: '人工确认升级处理', score: 4 },
+      { id: 'b', label: '人工润色表达方式', score: 2 },
+      { id: 'c', label: '补充几句说明', score: 3 },
+      { id: 'd', label: '让模型直接发结果', score: 1 },
     ],
     criticalRisk: {
-      markerId: 'no-verification',
+      markerId: 'no-human-handoff',
     },
   },
 ];
@@ -53,16 +53,16 @@ describe('scoreAssessment', () => {
     const result = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'interest-01', selectedOptionId: 'd' },
-        { questionId: 'application-01', selectedOptionId: 'd' },
-        { questionId: 'application-02', selectedOptionId: 'a' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'a' },
+        { questionId: 'professional-01', selectedOptionId: 'a' },
+        { questionId: 'human-collab-01', selectedOptionId: 'd' },
       ],
     });
 
-    expect(result.dimensionScores.interest).toBeGreaterThan(
-      result.dimensionScores.application,
+    expect(result.dimensionScores.aiThinking).toBeGreaterThan(
+      result.dimensionScores.humanCollaboration,
     );
-    expect(result.dimensionScores.application).toBeGreaterThan(0);
+    expect(result.dimensionScores.professional).toBeGreaterThan(0);
     expect(result.overallScore).toBeGreaterThan(0);
   });
 
@@ -70,18 +70,18 @@ describe('scoreAssessment', () => {
     const cautiousResult = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'interest-01', selectedOptionId: 'd' },
-        { questionId: 'application-01', selectedOptionId: 'd' },
-        { questionId: 'application-02', selectedOptionId: 'd' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'a' },
+        { questionId: 'professional-01', selectedOptionId: 'a' },
+        { questionId: 'human-collab-01', selectedOptionId: 'a' },
       ],
     });
 
     const riskyResult = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'interest-01', selectedOptionId: 'd' },
-        { questionId: 'application-01', selectedOptionId: 'd' },
-        { questionId: 'application-02', selectedOptionId: 'a' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'a' },
+        { questionId: 'professional-01', selectedOptionId: 'a' },
+        { questionId: 'human-collab-01', selectedOptionId: 'd' },
       ],
     });
 
@@ -93,17 +93,17 @@ describe('scoreAssessment', () => {
     const result = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'interest-01', selectedOptionId: 'a' },
-        { questionId: 'interest-01', selectedOptionId: 'd' },
-        { questionId: 'application-01', selectedOptionId: 'd' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'd' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'a' },
+        { questionId: 'professional-01', selectedOptionId: 'a' },
       ],
     });
 
     const dedupedResult = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'interest-01', selectedOptionId: 'd' },
-        { questionId: 'application-01', selectedOptionId: 'd' },
+        { questionId: 'ai-thinking-01', selectedOptionId: 'a' },
+        { questionId: 'professional-01', selectedOptionId: 'a' },
       ],
     });
 
@@ -116,19 +116,19 @@ describe('scoreAssessment', () => {
     const result = scoreAssessment({
       questions: weightedQuestions,
       responses: [
-        { questionId: 'application-02', selectedOptionId: 'a' },
-        { questionId: 'application-02', selectedOptionId: 'a' },
+        { questionId: 'human-collab-01', selectedOptionId: 'd' },
+        { questionId: 'human-collab-01', selectedOptionId: 'd' },
       ],
     });
 
     expect(result.riskMarkers).toHaveLength(1);
-    expect(result.riskMarkers[0]?.questionId).toBe('application-02');
+    expect(result.riskMarkers[0]?.questionId).toBe('human-collab-01');
   });
 
   it('treats incomplete assessments as provisional instead of final maturity levels', () => {
     const result = scoreAssessment({
       questions: weightedQuestions,
-      responses: [{ questionId: 'interest-01', selectedOptionId: 'd' }],
+      responses: [{ questionId: 'ai-thinking-01', selectedOptionId: 'a' }],
     });
 
     expect(result.isProvisional).toBe(true);
@@ -142,14 +142,14 @@ describe('scoreAssessment', () => {
       questions: weightedQuestions,
       responses: [
         {
-          questionId: 'interest-01',
+          questionId: 'ai-thinking-01',
           selectedOptionId: 'missing-option',
           selectedOptionIndex: 1,
         },
       ],
     });
 
-    expect(result.overallScore).toBe(0);
+    expect(result.overallScore).toBe(100);
   });
 
   it('interprets selectedOptionIndex as one-based for the first three options', () => {
@@ -157,7 +157,7 @@ describe('scoreAssessment', () => {
       questions: weightedQuestions,
       responses: [
         {
-          questionId: 'interest-01',
+          questionId: 'ai-thinking-01',
           selectedOptionId: 'missing-option',
           selectedOptionIndex: 1,
         },
@@ -168,7 +168,7 @@ describe('scoreAssessment', () => {
       questions: weightedQuestions,
       responses: [
         {
-          questionId: 'interest-01',
+          questionId: 'ai-thinking-01',
           selectedOptionId: 'missing-option',
           selectedOptionIndex: 2,
         },
@@ -179,15 +179,15 @@ describe('scoreAssessment', () => {
       questions: weightedQuestions,
       responses: [
         {
-          questionId: 'interest-01',
+          questionId: 'ai-thinking-01',
           selectedOptionId: 'missing-option',
           selectedOptionIndex: 3,
         },
       ],
     });
 
-    expect(firstOption.overallScore).toBe(0);
+    expect(firstOption.overallScore).toBe(100);
     expect(secondOption.overallScore).toBe(33.3);
-    expect(thirdOption.overallScore).toBe(66.7);
+    expect(thirdOption.overallScore).toBe(0);
   });
 });

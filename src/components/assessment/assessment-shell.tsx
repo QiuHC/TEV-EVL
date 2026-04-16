@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { questionBank } from '@/lib/questions/question-bank';
@@ -23,52 +23,175 @@ type AssessmentShellProps = {
   token: string;
   candidateName: string;
   initialStatus: AssessmentStatus;
+  initialStartedAt: string | null;
   questions?: readonly QuestionDefinition[];
 };
 
+const assessmentDurationSeconds = 10 * 60;
+
 const stageMeta = [
   {
-    label: '第 1 阶段 · 主动性',
-    description: '先关注候选人对 AI 的兴趣、习惯和使用动机。',
+    label: '第 1 阶段 · AI思维能力',
+    description: '先看候选人如何拆任务、定边界、排优先级。',
   },
   {
-    label: '第 2 阶段 · 认知判断',
-    description: '继续看候选人如何理解 AI 工具、代理和边界。',
+    label: '第 2 阶段 · 人机协作能力',
+    description: '继续看候选人如何决定 AI 与人工各自负责什么。',
   },
   {
-    label: '第 3 阶段 · 实际应用',
-    description: '进入落地场景，判断是否能把 AI 变成稳定协作方式。',
+    label: '第 3 阶段 · 专业能力',
+    description: '进入业务材料与结果判断，确认候选人是否会被表面完整度误导。',
   },
   {
-    label: '第 4 阶段 · 流程创造',
-    description: '最后看候选人是否能把个人做法沉淀成流程和规范。',
+    label: '第 4 阶段 · AI认知能力',
+    description: '最后看候选人是否理解技术方案的边界、误用和伪安全感。',
   },
 ] as const;
 
 function getStageIndex(questionIndex: number) {
-  return Math.min(Math.floor(questionIndex / 8), stageMeta.length - 1);
+  if (questionIndex < 10) {
+    return 0;
+  }
+  if (questionIndex < 20) {
+    return 1;
+  }
+  if (questionIndex < 26) {
+    return 2;
+  }
+  return 3;
 }
 
 export function AssessmentShell({
   token,
   candidateName,
   initialStatus,
+  initialStartedAt,
   questions = questionBank,
 }: AssessmentShellProps) {
   const router = useRouter();
   const [started, setStarted] = useState(initialStatus !== 'NOT_STARTED');
+  const [startedAt, setStartedAt] = useState<string | null>(initialStartedAt);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [pendingSelectionId, setPendingSelectionId] = useState<string | undefined>();
   const [responses, setResponses] = useState<AssessmentResponseDraft[]>([]);
   const [stageTransitionLabel, setStageTransitionLabel] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const timerRef = useRef<number | null>(null);
+  const [remainingSeconds, setRemainingSeconds] = useState<number>(assessmentDurationSeconds);
+  const transitionTimerRef = useRef<number | null>(null);
+  const countdownIntervalRef = useRef<number | null>(null);
+  const hasTimedOutRef = useRef(false);
+
+  const submitResponses = useCallback(async (
+    finalResponses: AssessmentResponseDraft[],
+    options?: {
+      reason?: 'manual' | 'timeout';
+      timeoutMessage?: string;
+    },
+  ) => {
+    setIsSubmitting(true);
+    setErrorMessage(
+      options?.reason === 'timeout'
+        ? options.timeoutMessage ?? '作答时间已到，系统正在提交你当前已完成的答案。'
+        : null,
+    );
+
+    try {
+      const response = await fetch(`/api/assessments/${token}/submit`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          assessmentToken: token,
+          responses: finalResponses,
+        }),
+      });
+
+      if (response.status === 409) {
+        router.push(
+          options?.reason === 'timeout'
+            ? `/assessment/${token}/complete?reason=timeout`
+            : `/assessment/${token}/complete`,
+        );
+        router.refresh();
+        return;
+      }
+
+      if (response.status === 400) {
+        throw new Error('submit-invalid');
+      }
+
+      if (!response.ok) {
+        throw new Error('submit-failed');
+      }
+
+      router.push(
+        options?.reason === 'timeout'
+          ? `/assessment/${token}/complete?reason=timeout`
+          : `/assessment/${token}/complete`,
+      );
+      router.refresh();
+    } catch (error) {
+      setIsSubmitting(false);
+      setPendingSelectionId(undefined);
+      if (error instanceof Error && error.message === 'submit-invalid') {
+        setErrorMessage('提交内容校验失败，请刷新页面后重新作答。');
+        return;
+      }
+
+      setErrorMessage('提交失败，请检查网络后重新尝试。');
+    }
+  }, [router, token]);
+
+  useEffect(() => {
+    if (!started || !startedAt || isSubmitting) {
+      return;
+    }
+
+    const startedAtMs = new Date(startedAt).getTime();
+    if (Number.isNaN(startedAtMs)) {
+      return;
+    }
+
+    const updateRemainingSeconds = () => {
+      const elapsedSeconds = Math.floor((Date.now() - startedAtMs) / 1000);
+      const nextRemainingSeconds = Math.max(
+        assessmentDurationSeconds - elapsedSeconds,
+        0,
+      );
+      setRemainingSeconds(nextRemainingSeconds);
+
+      if (nextRemainingSeconds > 0 || hasTimedOutRef.current || isSubmitting) {
+        return;
+      }
+
+      hasTimedOutRef.current = true;
+      setErrorMessage('作答时间已到，系统正在提交你当前已完成的答案。');
+      void submitResponses(responses, {
+        reason: 'timeout',
+        timeoutMessage: '作答时间已到，系统已自动提交你当前已完成的答案。',
+      });
+    };
+
+    updateRemainingSeconds();
+    countdownIntervalRef.current = window.setInterval(updateRemainingSeconds, 1000);
+
+    return () => {
+      if (countdownIntervalRef.current != null) {
+        window.clearInterval(countdownIntervalRef.current);
+        countdownIntervalRef.current = null;
+      }
+    };
+  }, [started, startedAt, isSubmitting, responses, submitResponses]);
 
   useEffect(() => {
     return () => {
-      if (timerRef.current != null) {
-        window.clearTimeout(timerRef.current);
+      if (transitionTimerRef.current != null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+      if (countdownIntervalRef.current != null) {
+        window.clearInterval(countdownIntervalRef.current);
       }
     };
   }, []);
@@ -87,6 +210,15 @@ export function AssessmentShell({
         throw new Error('start-failed');
       }
 
+      const data = (await response.json()) as {
+        startedAt?: string | null;
+      };
+
+      hasTimedOutRef.current = false;
+      setStartedAt(
+        typeof data?.startedAt === 'string' ? data.startedAt : new Date().toISOString(),
+      );
+      setRemainingSeconds(assessmentDurationSeconds);
       setStarted(true);
     } catch {
       setErrorMessage('开始测评失败，请稍后刷新页面重试。');
@@ -107,50 +239,6 @@ export function AssessmentShell({
 
       return [...current, nextResponse];
     });
-  }
-
-  async function submitResponses(finalResponses: AssessmentResponseDraft[]) {
-    setIsSubmitting(true);
-    setErrorMessage(null);
-
-    try {
-      const response = await fetch(`/api/assessments/${token}/submit`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          assessmentToken: token,
-          responses: finalResponses,
-        }),
-      });
-
-      if (response.status === 409) {
-        router.push(`/assessment/${token}/complete`);
-        router.refresh();
-        return;
-      }
-
-      if (response.status === 400) {
-        throw new Error('submit-invalid');
-      }
-
-      if (!response.ok) {
-        throw new Error('submit-failed');
-      }
-
-      router.push(`/assessment/${token}/complete`);
-      router.refresh();
-    } catch (error) {
-      setIsSubmitting(false);
-      setPendingSelectionId(undefined);
-      if (error instanceof Error && error.message === 'submit-invalid') {
-        setErrorMessage('提交内容校验失败，请刷新页面后重新作答。');
-        return;
-      }
-
-      setErrorMessage('提交失败，请检查网络后重新尝试。');
-    }
   }
 
   function handleSelect(question: QuestionDefinition, optionIndex: number) {
@@ -189,10 +277,10 @@ export function AssessmentShell({
 
     if (shouldTransition) {
       setStageTransitionLabel(stageMeta[nextStageIndex]?.label ?? '下一阶段');
-      if (timerRef.current != null) {
-        window.clearTimeout(timerRef.current);
+      if (transitionTimerRef.current != null) {
+        window.clearTimeout(transitionTimerRef.current);
       }
-      timerRef.current = window.setTimeout(() => {
+      transitionTimerRef.current = window.setTimeout(() => {
         setStageTransitionLabel(null);
         setCurrentIndex(nextIndex);
         setPendingSelectionId(undefined);
@@ -200,10 +288,10 @@ export function AssessmentShell({
       return;
     }
 
-    if (timerRef.current != null) {
-      window.clearTimeout(timerRef.current);
+    if (transitionTimerRef.current != null) {
+      window.clearTimeout(transitionTimerRef.current);
     }
-    timerRef.current = window.setTimeout(() => {
+    transitionTimerRef.current = window.setTimeout(() => {
       setCurrentIndex(nextIndex);
       setPendingSelectionId(undefined);
     }, 180);
@@ -214,9 +302,9 @@ export function AssessmentShell({
       return;
     }
 
-    if (timerRef.current != null) {
-      window.clearTimeout(timerRef.current);
-      timerRef.current = null;
+    if (transitionTimerRef.current != null) {
+      window.clearTimeout(transitionTimerRef.current);
+      transitionTimerRef.current = null;
     }
 
     setErrorMessage(null);
@@ -246,7 +334,7 @@ export function AssessmentShell({
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600">
                 这份问卷共有 32 题，采用单题向导方式进行。每题都是单选，答完一题会自动进入下一题，
-                中间会在每 8 题切换一次阶段。
+                中间会在每 8 题切换一次阶段。开始作答后需要在 10 分钟内完成，超时会自动提交当前已答内容。
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -258,7 +346,7 @@ export function AssessmentShell({
                   开始测评
                 </button>
                 <p className="self-center text-sm text-slate-500">
-                  预计用时 12 到 15 分钟
+                  总作答时间 10 分钟
                 </p>
               </div>
 
@@ -290,6 +378,7 @@ export function AssessmentShell({
           stageLabel={currentStage.label}
           stageIndex={currentStageIndex + 1}
           stageTotal={stageMeta.length}
+          remainingSeconds={remainingSeconds}
         />
 
         <div className="relative flex-1">

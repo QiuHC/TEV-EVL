@@ -6,6 +6,7 @@ import { ReportSummary } from '@/components/report/report-summary';
 import { DimensionGrid } from '@/components/report/dimension-grid';
 import { RiskTags } from '@/components/report/risk-tags';
 import { FollowUpPrompts } from '@/components/report/follow-up-prompts';
+import { AdvancedFollowUpPrompts } from '@/components/report/advanced-follow-up-prompts';
 import { requireAdminSession } from '@/lib/admin/server-session';
 
 type ReportPageProps = {
@@ -91,6 +92,7 @@ export default async function ReportPage({ params }: ReportPageProps) {
           <RiskTags report={report} />
           <FollowUpPrompts report={report} />
         </section>
+        <AdvancedFollowUpPrompts report={report} />
       </div>
     </main>
   );

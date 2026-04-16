@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { questionBank } from '../../../lib/questions/question-bank';
 
 describe('questionBank', () => {
-  it('contains 32 scored questions with eight per dimension and four options each', () => {
+  it('contains 32 scored questions with the expected dimension distribution and four options each', () => {
     expect(questionBank).toHaveLength(32);
 
     const counts = questionBank.reduce(
@@ -13,24 +13,24 @@ describe('questionBank', () => {
         return acc;
       },
       {
-        interest: 0,
-        cognition: 0,
-        application: 0,
-        creation: 0,
+        humanCollaboration: 0,
+        professional: 0,
+        aiCognition: 0,
+        aiThinking: 0,
       },
     );
 
     expect(counts).toEqual({
-      interest: 8,
-      cognition: 8,
-      application: 8,
-      creation: 8,
+      humanCollaboration: 10,
+      professional: 6,
+      aiCognition: 6,
+      aiThinking: 10,
     });
   });
 
-  it('covers foundational AI literacy topics in cognition questions', () => {
+  it('covers foundational AI literacy topics in AI cognition questions', () => {
     const cognitionPrompts = questionBank
-      .filter((question) => question.dimension === 'cognition')
+      .filter((question) => question.dimension === 'aiCognition')
       .flatMap((question) => [
         question.prompt,
         ...question.options.map((option) => option.label),
@@ -38,18 +38,14 @@ describe('questionBank', () => {
     const cognitionText = cognitionPrompts.join('\n');
 
     [
-      'Codex',
-      'Gemini',
       'agent',
-      'skills',
-      'AGENTS.md',
       'RAG',
+      'guardrails',
+      'function calling',
+      'tool calling',
       'Prompt Engineering',
       'Context Engineering',
-      'function calling',
-      'embedding',
       'evals',
-      'guardrails',
       'fine-tuning',
       'hallucination',
     ].forEach((term) => {

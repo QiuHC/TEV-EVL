@@ -2,7 +2,10 @@ import { maturityLevels, type MaturityLevelLabel } from '../copy/levels';
 
 type ClassifyLevelInput = {
   overallScore: number;
-  dimensionScores: Record<'interest' | 'cognition' | 'application' | 'creation', number>;
+  dimensionScores: Record<
+    'humanCollaboration' | 'professional' | 'aiCognition' | 'aiThinking',
+    number
+  >;
   criticalRiskCount: number;
   criticalRiskSeverityScore: number;
 };
@@ -30,22 +33,25 @@ function downgradeLevel(level: MaturityLevelLabel, steps: number) {
 }
 
 function getWeakDimensionPenalty(
-  dimensionScores: Record<'interest' | 'cognition' | 'application' | 'creation', number>,
+  dimensionScores: Record<
+    'humanCollaboration' | 'professional' | 'aiCognition' | 'aiThinking',
+    number
+  >,
 ) {
   const weakestScore = Math.min(...Object.values(dimensionScores));
-  const cognitionScore = dimensionScores.cognition;
-  const applicationScore = dimensionScores.application;
+  const aiCognitionScore = dimensionScores.aiCognition;
+  const professionalScore = dimensionScores.professional;
   let penalty = 0;
 
   if (weakestScore < 30) {
     penalty += 1;
   }
 
-  if (cognitionScore < 35 || applicationScore < 35) {
+  if (aiCognitionScore < 35 || professionalScore < 35) {
     penalty += 1;
   }
 
-  if (cognitionScore < 50 || applicationScore < 50) {
+  if (aiCognitionScore < 50 || professionalScore < 50) {
     penalty += 1;
   }
 

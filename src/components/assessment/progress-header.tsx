@@ -6,6 +6,7 @@ type ProgressHeaderProps = {
   stageLabel: string;
   stageIndex: number;
   stageTotal: number;
+  remainingSeconds?: number | null;
 };
 
 export function ProgressHeader({
@@ -14,6 +15,7 @@ export function ProgressHeader({
   stageLabel,
   stageIndex,
   stageTotal,
+  remainingSeconds = null,
 }: ProgressHeaderProps) {
   const progress = Math.min(questionIndex / totalQuestions, 1);
   const answeredQuestions = Math.max(questionIndex - 1, 0);
@@ -23,6 +25,14 @@ export function ProgressHeader({
     1,
     Math.ceil((remainingQuestions / totalQuestions) * estimatedTotalMinutes),
   );
+  const hasCountdown = remainingSeconds != null;
+  const safeRemainingSeconds = Math.max(remainingSeconds ?? 0, 0);
+  const countdownMinutes = Math.floor(safeRemainingSeconds / 60);
+  const countdownSeconds = safeRemainingSeconds % 60;
+  const countdownLabel = `${countdownMinutes}:${countdownSeconds
+    .toString()
+    .padStart(2, '0')}`;
+  const isUrgent = hasCountdown && safeRemainingSeconds <= 60;
 
   return (
     <header
@@ -43,7 +53,9 @@ export function ProgressHeader({
           <p>
             {stageIndex} / {stageTotal} 阶段 · {stageLabel}
           </p>
-          <p className="mt-1">预计还需约 {remainingMinutes} 分钟</p>
+          <p className={`mt-1 ${isUrgent ? 'font-semibold text-rose-600' : ''}`}>
+            {hasCountdown ? `剩余作答时间 ${countdownLabel}` : `预计还需约 ${remainingMinutes} 分钟`}
+          </p>
         </div>
       </div>
 

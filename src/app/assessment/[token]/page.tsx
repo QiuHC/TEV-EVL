@@ -47,6 +47,7 @@ export default async function AssessmentPage({ params }: AssessmentPageProps) {
         token={assessment.token}
         candidateName={assessment.candidate.name}
         initialStatus={assessment.status}
+        initialStartedAt={assessment.startedAt?.toISOString() ?? null}
       />
     );
   } catch (error) {

@@ -3,14 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { classifyLevel } from '../../../lib/scoring/classify-level';
 
 describe('classifyLevel', () => {
-  it('downgrades a high overall score when cognition is a weak dimension', () => {
+  it('downgrades a high overall score when AI cognition is a weak dimension', () => {
     const level = classifyLevel({
       overallScore: 92,
       dimensionScores: {
-        interest: 88,
-        cognition: 34,
-        application: 89,
-        creation: 86,
+        humanCollaboration: 88,
+        aiCognition: 34,
+        professional: 89,
+        aiThinking: 86,
       },
       criticalRiskCount: 0,
       criticalRiskSeverityScore: 0,
@@ -23,10 +23,10 @@ describe('classifyLevel', () => {
     const mediumRiskLevel = classifyLevel({
       overallScore: 86,
       dimensionScores: {
-        interest: 86,
-        cognition: 86,
-        application: 86,
-        creation: 86,
+        humanCollaboration: 86,
+        aiCognition: 86,
+        professional: 86,
+        aiThinking: 86,
       },
       criticalRiskCount: 1,
       criticalRiskSeverityScore: 1,
@@ -35,10 +35,10 @@ describe('classifyLevel', () => {
     const highRiskLevel = classifyLevel({
       overallScore: 86,
       dimensionScores: {
-        interest: 86,
-        cognition: 86,
-        application: 86,
-        creation: 86,
+        humanCollaboration: 86,
+        aiCognition: 86,
+        professional: 86,
+        aiThinking: 86,
       },
       criticalRiskCount: 1,
       criticalRiskSeverityScore: 2,
@@ -52,10 +52,10 @@ describe('classifyLevel', () => {
     const level = classifyLevel({
       overallScore: 84,
       dimensionScores: {
-        interest: 50,
-        cognition: 50,
-        application: 50,
-        creation: 50,
+        humanCollaboration: 50,
+        aiCognition: 50,
+        professional: 50,
+        aiThinking: 50,
       },
       criticalRiskCount: 0,
       criticalRiskSeverityScore: 0,

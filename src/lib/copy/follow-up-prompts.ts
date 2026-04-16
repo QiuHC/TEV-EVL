@@ -5,10 +5,10 @@ import {
 import { maturityLevelByLabel, type MaturityLevelLabel } from './levels';
 
 export const dimensionLabels: Record<AssessmentDimension, string> = {
-  interest: '主动性',
-  cognition: '认知判断',
-  application: '实际应用',
-  creation: '流程创造',
+  humanCollaboration: '人机协作能力',
+  professional: '专业能力',
+  aiCognition: 'AI认知能力',
+  aiThinking: 'AI思维能力',
 };
 
 type RiskMarkerInput = {
@@ -20,6 +20,11 @@ type BuildFollowUpPromptsInput = {
   maturityLevel: MaturityLevelLabel | null;
   riskMarkers: readonly RiskMarkerInput[];
   dimensionScores: Record<AssessmentDimension, number>;
+  limit?: number;
+};
+
+type BuildAdvancedFollowUpPromptsInput = {
+  maturityLevel: MaturityLevelLabel | null;
   limit?: number;
 };
 
@@ -67,4 +72,21 @@ export function buildFollowUpPrompts(input: BuildFollowUpPromptsInput) {
   }
 
   return uniquePrompts(prompts).slice(0, input.limit ?? 4);
+}
+
+export function buildAdvancedFollowUpPrompts(
+  input: BuildAdvancedFollowUpPromptsInput,
+) {
+  if (input.maturityLevel !== 'AI原住民') {
+    return [];
+  }
+
+  const prompts = [
+    '请让候选人举一个“已经明显提效，但仍然决定不继续扩大自动化”的真实场景，并说明他当时优先控制的代价是什么。',
+    '请追问候选人：如果把自己当前最有效的一套 AI 用法交给团队里经验最少的人，最容易先失真的环节是什么？为什么不是别的环节？',
+    '请让候选人现场拆解一个陌生业务任务，说明哪些部分会先交给 AI，哪些部分必须保留人工判断，以及这样分工背后的依据。',
+    '请追问候选人：当两个方案都合理时，他通常先排什么优先级，例如速度、解释性、错误代价、覆盖范围，为什么？',
+  ];
+
+  return uniquePrompts(prompts).slice(0, input.limit ?? 3);
 }

@@ -20,23 +20,23 @@ describe('buildReport', () => {
         internalReviewerEmail: 'reviewer@example.com',
         responses: [
           {
-            questionId: 'cognition-01',
-            selectedOptionId: 'cognition-01-option-1',
+            questionId: 'ai-cognition-01',
+            selectedOptionId: 'ai-cognition-01-option-2',
             selectedOptionIndex: 1,
           },
           {
-            questionId: 'cognition-02',
-            selectedOptionId: 'cognition-02-option-2',
+            questionId: 'ai-cognition-02',
+            selectedOptionId: 'ai-cognition-02-option-2',
             selectedOptionIndex: 2,
           },
           {
-            questionId: 'cognition-06',
-            selectedOptionId: 'cognition-06-option-2',
+            questionId: 'ai-cognition-05',
+            selectedOptionId: 'ai-cognition-05-option-2',
             selectedOptionIndex: 2,
           },
           {
-            questionId: 'cognition-08',
-            selectedOptionId: 'cognition-08-option-2',
+            questionId: 'ai-cognition-06',
+            selectedOptionId: 'ai-cognition-06-option-2',
             selectedOptionIndex: 2,
           },
         ],
@@ -48,10 +48,10 @@ describe('buildReport', () => {
           calculatedAt: new Date('2026-04-03T01:46:00.000Z'),
           dimensionBreakdown: {
             dimensionScores: {
-              interest: 72,
-              cognition: 78,
-              application: 70,
-              creation: 76,
+              humanCollaboration: 72,
+              professional: 78,
+              aiCognition: 70,
+              aiThinking: 76,
             },
           },
           riskMarkers: [
@@ -76,9 +76,10 @@ describe('buildReport', () => {
     expect(report.confidenceLabel).toBe('82%');
     expect(report.overallScoreLabel).toBe('74 分');
     expect(report.dimensions).toHaveLength(4);
-    expect(report.dimensions[0]?.label).toBe('主动性');
+    expect(report.dimensions[0]?.label).toBe('人机协作能力');
     expect(report.riskMarkers).toHaveLength(1);
     expect(report.followUpPrompts).toEqual(['持久化追问 1', '持久化追问 2']);
+    expect(report.advancedFollowUpPrompts).toEqual([]);
     expect(report.completedAtLabel).toContain('2026');
     expect(report.reviewerLabel).toBe('管理员统一查看');
     expect(report.sourceSummary).toBe('原始 summary 不应成为 report 的唯一来源。');
@@ -102,13 +103,13 @@ describe('buildReport', () => {
       internalReviewerEmail: 'reviewer@example.com',
       responses: [
         {
-          questionId: 'cognition-01',
-          selectedOptionId: 'cognition-01-option-1',
+          questionId: 'ai-cognition-01',
+          selectedOptionId: 'ai-cognition-01-option-2',
           selectedOptionIndex: null,
         },
         {
-          questionId: 'cognition-02',
-          selectedOptionId: 'cognition-02-option-2',
+          questionId: 'ai-cognition-02',
+          selectedOptionId: 'ai-cognition-02-option-2',
           selectedOptionIndex: null,
         },
       ],
@@ -119,17 +120,17 @@ describe('buildReport', () => {
         summary: 'legacy summary',
         calculatedAt: new Date('2026-04-03T01:46:00.000Z'),
         dimensionBreakdown: {
-          interest: 72,
-          cognition: 78,
-          application: 70,
-          creation: 76,
+          humanCollaboration: 72,
+          professional: 78,
+          aiCognition: 70,
+          aiThinking: 76,
         },
         riskMarkers: ['复核习惯不足'],
         followUpPrompts: ['历史追问'],
       },
     });
 
-    expect(report.dimensions.find((item) => item.key === 'interest')?.score).toBe(72);
+    expect(report.dimensions.find((item) => item.key === 'humanCollaboration')?.score).toBe(72);
     expect(report.riskMarkers[0]?.label).toBe('复核习惯不足');
     expect(report.followUpPrompts).toEqual(['历史追问']);
     expect(report.foundationalCognitionAlert?.title).toBe('基础认知薄弱');

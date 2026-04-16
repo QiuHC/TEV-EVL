@@ -1,6 +1,10 @@
 import { type AssessmentStatus } from '@prisma/client';
 
-import { buildFollowUpPrompts, dimensionLabels } from '@/lib/copy/follow-up-prompts';
+import {
+  buildAdvancedFollowUpPrompts,
+  buildFollowUpPrompts,
+  dimensionLabels,
+} from '@/lib/copy/follow-up-prompts';
 import { type MaturityLevelLabel } from '@/lib/copy/levels';
 import { questionBank } from '@/lib/questions/question-bank';
 import {
@@ -72,6 +76,7 @@ export type InterviewerReportViewModel = {
   dimensions: ReportDimensionCard[];
   riskMarkers: ReportRiskMarker[];
   followUpPrompts: string[];
+  advancedFollowUpPrompts: string[];
   calculatedAtLabel: string;
   completedAtLabel: string;
   reviewerLabel: string;
@@ -115,10 +120,10 @@ const levelJudgments: Record<
 };
 
 const foundationalCognitionQuestionIds = [
-  'cognition-01',
-  'cognition-02',
-  'cognition-06',
-  'cognition-08',
+  'ai-cognition-01',
+  'ai-cognition-02',
+  'ai-cognition-05',
+  'ai-cognition-06',
 ] as const;
 
 function clampScore(score: number | null | undefined) {
@@ -204,10 +209,10 @@ function normalizeDimensionScores(
 function assessmentDimensionDefaults(overallScore: number | null) {
   const score = clampScore(overallScore);
   return {
-    interest: score,
-    cognition: score,
-    application: score,
-    creation: score,
+    humanCollaboration: score,
+    professional: score,
+    aiCognition: score,
+    aiThinking: score,
   };
 }
 
@@ -305,7 +310,7 @@ function buildFoundationalCognitionAlert(
   const averagePercentage =
     ((scores.reduce((sum, score) => sum + score, 0) / scores.length - 1) / 3) * 100;
 
-  if (averagePercentage > 45 && dimensionScores.cognition > 45) {
+  if (averagePercentage > 45 && dimensionScores.aiCognition > 45) {
     return null;
   }
 
@@ -359,6 +364,9 @@ export function buildReport(
           riskMarkers,
           dimensionScores,
         });
+  const advancedFollowUpPrompts = buildAdvancedFollowUpPrompts({
+    maturityLevel,
+  });
 
   const dimensions: ReportDimensionCard[] = (
     Object.entries(dimensionLabels) as Array<[AssessmentDimension, string]>
@@ -398,6 +406,7 @@ export function buildReport(
     dimensions,
     riskMarkers,
     followUpPrompts,
+    advancedFollowUpPrompts,
     calculatedAtLabel: formatDate(result?.calculatedAt ?? null, timeZone),
     completedAtLabel: formatDate(assessment.completedAt, timeZone),
     reviewerLabel: '管理员统一查看',
