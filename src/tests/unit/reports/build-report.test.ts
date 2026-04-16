@@ -26,18 +26,18 @@ describe('buildReport', () => {
           },
           {
             questionId: 'ai-cognition-02',
-            selectedOptionId: 'ai-cognition-02-option-2',
-            selectedOptionIndex: 2,
+            selectedOptionId: 'ai-cognition-02-option-3',
+            selectedOptionIndex: 3,
           },
           {
             questionId: 'ai-cognition-05',
-            selectedOptionId: 'ai-cognition-05-option-2',
-            selectedOptionIndex: 2,
+            selectedOptionId: 'ai-cognition-05-option-3',
+            selectedOptionIndex: 3,
           },
           {
             questionId: 'ai-cognition-06',
-            selectedOptionId: 'ai-cognition-06-option-2',
-            selectedOptionIndex: 2,
+            selectedOptionId: 'ai-cognition-06-option-3',
+            selectedOptionIndex: 3,
           },
         ],
         result: {
@@ -109,8 +109,8 @@ describe('buildReport', () => {
         },
         {
           questionId: 'ai-cognition-02',
-          selectedOptionId: 'ai-cognition-02-option-2',
-          selectedOptionIndex: null,
+          selectedOptionId: 'ai-cognition-02-option-3',
+          selectedOptionIndex: 3,
         },
       ],
       result: {

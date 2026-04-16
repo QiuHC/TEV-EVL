@@ -67,400 +67,392 @@ function createQuestion(seed: QuestionSeed): QuestionDefinition {
 
 const questionSeeds: QuestionSeed[] = [
   {
-    id: 'ai-thinking-01',
-    dimension: 'aiThinking',
-    prompt:
-      '你要在今天 18:00 前给负责人一页“客户满意度下降原因”的初步说明。现在最值得先确认什么？',
-    options: [
-      { label: '现有材料里哪些现象已经足够稳定，可以先被当作观察结果', score: 4 },
-      { label: '哪一种表达方式最容易让负责人快速接受', score: 2 },
-      { label: 'AI 能不能先把材料整合成一版完整分析', score: 1 },
-      { label: '是否应该等全部材料补齐后再开始判断', score: 3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-02',
-    dimension: 'aiThinking',
-    prompt:
-      '面对一个信息还不完整的新任务，哪种做法更像是在控制“伪进展”风险？',
-    options: [
-      { label: '先明确这一步只回答哪个小问题，不急着覆盖整个任务', score: 4 },
-      { label: '先让 AI 给出完整答案，再回头删掉站不住的部分', score: 1 },
-      { label: '先多做几版材料，从中挑一版最像正式成果的', score: 2 },
-      { label: '先暂停所有判断，只做材料归档，什么都不解释', score: 3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-03',
-    dimension: 'aiThinking',
-    prompt:
-      '当 AI 在同一个任务上每次输出都略有不同，但大方向相似时，你更该先确认什么？',
-    options: [
-      { label: '任务目标、输入范围和输出格式是否定义得足够稳定', score: 4 },
-      { label: '是不是应该立刻换成更强的模型再试一轮', score: 2 },
-      { label: '多生成几次以后，能不能挑出一版最顺眼的', score: 1 },
-      { label: '把更多材料一次性丢进去，先看结果会不会自然变稳', score: 3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-04',
-    dimension: 'aiThinking',
-    prompt:
-      '负责人明天要拿你的材料开会。如果你最担心的是“过早定论”，你会优先保住哪种价值？',
-    options: [
-      { label: '保住边界清晰，让这版只回答少量明确问题', score: 4 },
-      { label: '保住结果完整，让这版尽量像接近定稿的材料', score: 1 },
-      { label: '保住会议效率，让大家先围绕一个成型框架讨论', score: 3 },
-      { label: '保住表达成熟，让材料显得更像正式汇报', score: 2 },
-    ],
-  },
-  {
-    id: 'ai-thinking-05',
-    dimension: 'aiThinking',
-    prompt:
-      '你发现某个 AI 用法在个人工作里已经提效，但现在只能优先验证一件事。你最该先看什么？',
-    options: [
-      { label: '当前提效是否主要依赖你个人补救和隐性判断', score: 4 },
-      { label: '能不能换更强模型继续把收益拉高', score: 2 },
-      { label: '能不能先包装成案例，边推广边调整细节', score: 1 },
-      { label: '团队成员愿不愿意接受这种新做法', score: 3 },
-    ],
-    dimensionWeights: [
-      { dimension: 'aiThinking', weight: 0.7 },
-      { dimension: 'professional', weight: 0.3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-06',
-    dimension: 'aiThinking',
-    prompt:
-      '你在做“异常现象归因”任务时，当前材料只能支持提出若干可能方向。最不该过早追求哪种输出？',
-    options: [
-      { label: '读起来像已经形成最终结论的完整解释', score: 4 },
-      { label: '带待验证项的假设框架', score: 2 },
-      { label: '只描述现象和证据缺口的中间稿', score: 3 },
-      { label: '供负责人讨论的初步归因方向', score: 1 },
-    ],
-  },
-  {
-    id: 'ai-thinking-07',
-    dimension: 'aiThinking',
-    prompt:
-      '在资源有限的情况下，你要先提升一个方向来判断 AI 方案值不值得继续做。你最先看什么？',
-    options: [
-      { label: '先看稳定性是否足够，不急着追求覆盖更多场景', score: 4 },
-      { label: '先把场景做大，让收益更容易被看见', score: 1 },
-      { label: '先把表达做得更完整，减少别人质疑', score: 2 },
-      { label: '先尽量减少人工参与，让自动化比例更高', score: 3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-08',
-    dimension: 'aiThinking',
-    prompt:
-      '如果当前版本的任务目标是“形成可讨论判断”，哪种动作最容易造成方向被过早锁死？',
-    options: [
-      { label: '把初步归因写成已经成立的结论并直接绑定行动建议', score: 4 },
-      { label: '用统一格式整理现象、依据和待确认项', score: 2 },
-      { label: '先和负责人说明这版更适合讨论而不是拍板', score: 3 },
-      { label: '先保留几个并行假设，让后续验证有空间', score: 1 },
-    ],
-  },
-  {
-    id: 'ai-thinking-09',
-    dimension: 'aiThinking',
-    prompt:
-      '一个方案看起来已经开始提效，但你还没决定是否扩大使用。哪种问题最值得先问？',
-    options: [
-      { label: '这个收益是不是建立在错误代价低、且出错后能靠人补回来', score: 4 },
-      { label: '有没有机会尽快把人工环节再砍掉一半', score: 2 },
-      { label: '能不能让更多人尽快都用起来，形成规模效果', score: 1 },
-      { label: '是否可以先写成方法论，对外展示团队能力', score: 3 },
-    ],
-  },
-  {
-    id: 'ai-thinking-10',
-    dimension: 'aiThinking',
-    prompt:
-      '当你只能在“探索方向是否正确”和“确认结果能否直接使用”之间先做一个时，哪种选择更像高质量判断？',
-    options: [
-      { label: '先根据当前阶段决定哪一个更值钱，而不是默认都要同时追求', score: 4 },
-      { label: '先优先追求结果完整，因为完整结果更容易被接受', score: 1 },
-      { label: '先优先追求自动化，让系统自己给出较完整答案', score: 2 },
-      { label: '先尽量避免任何解释，全部推迟到材料齐全再说', score: 3 },
-    ],
-  },
-  {
     id: 'human-collab-01',
     dimension: 'humanCollaboration',
     prompt:
-      '你要整理一份内部复盘材料，最后会给管理层看。哪种分工方式更稳？',
+      '在设计复杂业务推理任务时，如果希望同时提升输出准确率与可解释性，最优先尝试哪种 Prompt 策略？',
     options: [
-      { label: '先由人定义这次复盘必须回答的问题，再让 AI 整理证据和摘要', score: 4 },
-      { label: '先让 AI 生成完整复盘稿，再由人挑重点修改', score: 2 },
-      { label: '先让 AI 总结，再根据它的输出反推应聚焦的问题', score: 1 },
-      { label: '先由人把结论写完，AI 只负责语言润色和排版', score: 3 },
+      { label: '只用 Zero-Shot，并把格式要求写得更严格', score: 1 },
+      { label: 'Few-Shot 配合中间推理示例，让模型显式展开思路', score: 4 },
+      { label: '持续加长 System Prompt，把背景一次性写全', score: 2 },
+      { label: '先把 Temperature 调低，尽量减少随机性', score: 3 },
     ],
   },
   {
     id: 'human-collab-02',
     dimension: 'humanCollaboration',
     prompt:
-      '你准备做一个内部辅助工具，帮助同事整理问题并形成初步判断。第一版时间很紧，你更会优先保什么？',
+      '在企业 RAG 系统里，如果一味把 Top-K 召回数量调大，最容易先出现什么问题？',
     options: [
-      { label: '保判断归属清晰，让 AI 先做整理，人来承担最后判断', score: 4 },
-      { label: '保结果完整，尽量让 AI 一次给出完整答案', score: 2 },
-      { label: '保使用门槛低，尽量覆盖更多常见场景', score: 3 },
-      { label: '保输出可信感，优先让页面和表达显得更成熟', score: 1 },
+      { label: '模型推理更快，因为上下文变得更充分', score: 1 },
+      { label: '上下文噪声变多，回答精度反而可能下降', score: 4 },
+      { label: 'Embedding 会被自动重算，导致索引失效', score: 2 },
+      { label: '回答长度会更短，但准确率通常不受影响', score: 3 },
     ],
+    criticalRisk: 'no-source-check',
   },
   {
     id: 'human-collab-03',
     dimension: 'humanCollaboration',
     prompt:
-      '你要让 AI 帮团队做“每周异常信息整理”。如果第一版只能保留一个人工作用点，最不该删的是哪一类？',
+      '你要设计一个“门店自动化巡检 Agent”，它会调用 `get_store_data`、`analyze_image`、`generate_report` 三个工具。哪条执行链更合理？',
     options: [
-      { label: '人工确认哪些问题需要升级处理', score: 4 },
-      { label: '人工润色最后输出的表达方式', score: 2 },
-      { label: '人工补几句说明，让材料更完整', score: 1 },
-      { label: '人工在开始前先筛掉少量低价值信息', score: 3 },
+      { label: '先生成报告，再补门店数据和图片结论，最后统一修正', score: 1 },
+      { label: '先拿门店信息，再分析巡检图片，最后基于两者生成报告', score: 4 },
+      { label: '先分析图片并出初判，再让模型自行补足门店背景', score: 2 },
+      { label: '先生成结论草稿，只有不足时再补工具调用', score: 3 },
     ],
-    criticalRisk: 'no-human-handoff',
   },
   {
     id: 'human-collab-04',
     dimension: 'humanCollaboration',
     prompt:
-      '一个团队希望把 AI 引入月度复盘流程。为了先做出可控的小版本，你更会先让 AI 负责什么？',
+      '企业已有 10 万条高质量客服问答数据，预算有限，希望把开源模型调成更像自家客服的表达方式。首选方案是什么？',
     options: [
-      { label: '负责整理证据、提取现象和生成结构化初稿', score: 4 },
-      { label: '负责直接给出优先级判断和最终结论', score: 1 },
-      { label: '负责在材料不足时补足最像样的解释', score: 2 },
-      { label: '负责把所有流程自动串起来，减少人工介入', score: 3 },
+      { label: '重新做大规模预训练，让模型先学完全部领域知识', score: 1 },
+      { label: '单纯依赖 RAG，让模型通过检索学会企业口吻', score: 2 },
+      { label: '使用 LoRA 这类高效微调方案，重点调整表达与指令跟随', score: 4 },
+      { label: '只靠 Prompt Engineering，把口吻规范全部写进提示词', score: 3 },
     ],
   },
   {
     id: 'human-collab-05',
     dimension: 'humanCollaboration',
     prompt:
-      '你准备把一个重复任务交给 AI 连续执行。上线前最值得先设计的是什么？',
+      '为了缓解用户等待大模型长文本输出的体验问题，最常见且有效的工程手段是什么？',
     options: [
-      { label: '失败后如何停下、回退，以及在哪个节点必须交回人工', score: 4 },
-      { label: '如何尽量减少人工查看次数，提高自动化比例', score: 2 },
-      { label: '如何把最终输出写得更完整，减少别人追问', score: 1 },
-      { label: '如何让 AI 一次性覆盖更多边缘情况，少做约束', score: 3 },
+      { label: '前后端采用 Streaming / SSE，让结果逐步返回', score: 4 },
+      { label: '把所有回答都先缓存，避免模型再生成', score: 2 },
+      { label: '统一把 Temperature 调低，减少生成时长', score: 1 },
+      { label: '只保留短回答模式，让模型少说一些', score: 3 },
     ],
-    criticalRisk: 'over-automation',
   },
   {
     id: 'human-collab-06',
     dimension: 'humanCollaboration',
     prompt:
-      '同事希望你帮他把 AI 用进日常工作，但他对工具不熟。你更可能先做什么？',
+      '如果你要求模型“只输出 JSON”，但它偶尔还是会在前面加说明文字，哪种处理方式最稳？',
     options: [
-      { label: '先帮他把任务拆成“AI 做什么、人做什么”两段，再让他自己跑一遍', score: 4 },
-      { label: '先把你自己的高效模板直接发给他，让他先照抄', score: 2 },
-      { label: '先替他把任务做完，再等他以后慢慢理解过程', score: 1 },
-      { label: '先推荐几个热门工具，让他自己去试哪个顺手', score: 3 },
+      { label: '继续加长提示词，多次强调“不要说废话”', score: 2 },
+      { label: '只把 Temperature 设为 0，让模型更克制', score: 3 },
+      { label: '使用强约束提示，并在 API 层启用 JSON Mode / schema 输出', score: 4 },
+      { label: '让模型先输出解释，再要求它自己二次整理成 JSON', score: 1 },
     ],
   },
   {
     id: 'human-collab-07',
     dimension: 'humanCollaboration',
     prompt:
-      '你发现某个 AI 流程在你手里运作稳定，但新同事经常把它用偏。你更应该优先补哪一层？',
+      'RLHF（基于人类反馈的强化学习）最核心的价值是什么？',
     options: [
-      { label: '补适用边界、反例和检查点，而不是只补更多模板', score: 4 },
-      { label: '补更长的提示词，让别人不用自己判断', score: 2 },
-      { label: '补更完整的输出格式，让结果看起来更一致', score: 1 },
-      { label: '补更自动化的执行步骤，尽量减少人的参与', score: 3 },
+      { label: '让模型更快学会最新新闻和外部知识', score: 1 },
+      { label: '让模型输出更符合人类偏好、安全边界与价值对齐', score: 4 },
+      { label: '显著扩大模型上下文长度，减少截断问题', score: 2 },
+      { label: '直接降低模型推理延迟和 GPU 成本', score: 3 },
     ],
   },
   {
     id: 'human-collab-08',
     dimension: 'humanCollaboration',
     prompt:
-      '对于一份需要对外发送的正式内容，你会把 AI 放在流程的哪一层最稳？',
+      '在 Multi-Agent 架构里，多个 Agent 之间最合理的协作方式更接近哪一种？',
     options: [
-      { label: '让 AI 提供结构、摘要或措辞建议，事实和承诺边界由人拍板', score: 4 },
-      { label: '让 AI 直接输出最终版，只要人快速过一眼即可', score: 1 },
-      { label: '让 AI 先给多版选择，再从中挑一版最顺眼的发出', score: 2 },
-      { label: '完全不用 AI，避免任何协作可能带来的风险', score: 3 },
+      { label: '只能共享同一段自然语言上下文，不能交换结构化信息', score: 1 },
+      { label: '可以通过消息机制传递结构化参数或 JSON，再决定下一步动作', score: 4 },
+      { label: '必须共用同一个模型实例，否则无法完成协作', score: 2 },
+      { label: '最好不要互相通信，只让一个主 Agent 顺序执行全部流程', score: 3 },
     ],
-    criticalRisk: 'boundary-blindness',
-  },
-  {
-    id: 'human-collab-09',
-    dimension: 'humanCollaboration',
-    prompt:
-      '你准备把 AI 用进“自然语言查数据 + 给建议”的工具里。第一版最值得先控制哪一层？',
-    options: [
-      { label: '把高影响动作统一改成“模型建议 + 人工确认”', score: 4 },
-      { label: '把回答写得尽量完整，减少同事追问', score: 2 },
-      { label: '让模型能自由尝试更多动作，显得更聪明', score: 1 },
-      { label: '把展示页面做得更成熟，先提升信任感', score: 3 },
-    ],
-    criticalRisk: 'no-human-handoff',
-  },
-  {
-    id: 'human-collab-10',
-    dimension: 'humanCollaboration',
-    prompt:
-      '如果一个 AI 协作流程必须暂时删掉一个环节才能上线，你更可能先删掉哪类环节？',
-    options: [
-      { label: '删掉对表达样式和展示形式的精修，先保留判断和接管环节', score: 4 },
-      { label: '删掉人工确认，让整体链路更顺一些', score: 1 },
-      { label: '删掉失败回退，先保证主流程能跑起来', score: 2 },
-      { label: '删掉适用边界说明，等以后再补规则', score: 3 },
-    ],
-    criticalRisk: 'over-automation',
   },
   {
     id: 'professional-01',
     dimension: 'professional',
     prompt:
-      '你拿到一份 AI 生成的“本周问题分析”材料。它读起来很顺，但证据和判断之间连接不够扎实。你更倾向把它当成什么？',
+      '在构建企业内部知识库的 RAG 系统时，最影响后续检索质量的前置步骤是什么？',
     options: [
-      { label: '可供讨论的初步整理稿，还不足以直接支持明确动作', score: 4 },
-      { label: '基本够用的管理汇报，只要再润色一下就能发', score: 2 },
-      { label: '完全没有价值的材料，因为证据不完整就不该保留', score: 3 },
-      { label: '可以直接推动下一步动作的分析结论，只需改措辞', score: 1 },
+      { label: '先把文档一次性全部向量化，不必单独考虑分块策略', score: 2 },
+      { label: '设计合适的 Chunking 策略，控制切分粒度与重叠方式', score: 4 },
+      { label: '优先优化 Prompt，让模型先更会理解长文档', score: 1 },
+      { label: '只要 Tokenization 做好，检索粒度问题可以忽略', score: 3 },
     ],
   },
   {
     id: 'professional-02',
     dimension: 'professional',
     prompt:
-      '某份 AI 分析稿的问题不是“明显错误”，而是“看起来像已经想清楚了”。此时你最该警惕什么？',
+      '要把企业 BigQuery 数据与 LLM 结合，做“自然语言转 SQL”报表查询，哪条链路更合理？',
     options: [
-      { label: '表达的流畅度可能掩盖证据不足，让团队过早推进动作', score: 4 },
-      { label: '材料写得太长，管理层可能没有耐心看完', score: 2 },
-      { label: '材料风格太像 AI 写的，影响正式感', score: 1 },
-      { label: '材料如果不够完整，最好完全重做，不保留任何部分', score: 3 },
+      { label: '用户提问后让 LLM 直接输出结论，不必真的执行 SQL', score: 1 },
+      { label: '用户提问后先固定查全库，再让模型自己筛出需要的数据', score: 2 },
+      { label: '让 LLM 结合 Schema 生成 SQL，后端校验执行，再基于结果生成解释', score: 4 },
+      { label: '把所有表都导进向量库，只靠 RAG 生成 SQL 和答案', score: 3 },
     ],
   },
   {
     id: 'professional-03',
     dimension: 'professional',
     prompt:
-      '你想把 AI 引入团队周报流程。第一轮试点最值得先验证的是什么？',
+      '下面这段批量调用大模型 API 的 Python 伪代码，最明显的性能问题是什么？',
     options: [
-      { label: '是否真的节省时间，同时没有把复核成本推高太多', score: 4 },
-      { label: '是否让文字看起来更像专业汇报', score: 1 },
-      { label: '是否能尽快替代全部人工总结动作', score: 2 },
-      { label: '是否能让每个人都用同一个模板输出，风格完全一致', score: 3 },
+      { label: '模型版本太新，导致冷启动时间更长', score: 1 },
+      { label: '请求串行执行，整体吞吐会被单次等待时间锁住', score: 4 },
+      { label: '没有设置 Temperature，返回内容可能不够稳定', score: 2 },
+      { label: '没有写 Few-Shot，模型就无法批量处理多个任务', score: 3 },
     ],
   },
   {
     id: 'professional-04',
     dimension: 'professional',
     prompt:
-      '某个 AI 用法在你个人手里已经有效，但准备推广给团队前，你最该担心什么？',
+      '在评估检索系统排序质量时，下面哪个指标更常用来衡量“结果排得好不好”？',
     options: [
-      { label: '个人补救和隐性判断一旦拿掉，这套方法可能并不稳定', score: 4 },
-      { label: '团队成员未必会喜欢新的工具界面', score: 2 },
-      { label: '如果太依赖 AI，团队文化可能会变差', score: 3 },
-      { label: '推广后模型响应速度变慢，体验会不够丝滑', score: 1 },
+      { label: 'BLEU，因为它最能反映检索候选集合的覆盖度', score: 1 },
+      { label: 'MRR / NDCG，因为它们直接关注高位结果的排序质量', score: 4 },
+      { label: 'Latency，因为检索越快通常排序越准确', score: 2 },
+      { label: '只看 Recall 就够了，排序质量不影响最终可用性', score: 3 },
     ],
   },
   {
     id: 'professional-05',
     dimension: 'professional',
     prompt:
-      '你用 AI 辅助准备一份给管理者看的异常说明。现在只能多做一件事来提高材料可用性，你会优先做什么？',
+      '在当前 AI IDE 与 Vibe Coding 场景中，用来标准化模型与本地/云端上下文交互的协议是什么？',
     options: [
-      { label: '补足“哪些判断已有依据、哪些判断仍待确认”的标记', score: 4 },
-      { label: '把整体表达改得更有结论感，减少管理者追问', score: 1 },
-      { label: '再补一些行业背景，让材料读起来更丰富', score: 2 },
-      { label: '增加更多图表，让结论显得更有说服力', score: 3 },
+      { label: 'REST API，因为所有本地上下文最终都要变成 HTTP 请求', score: 2 },
+      { label: 'MCP，因为它就是为模型上下文接入设计的标准协议', score: 4 },
+      { label: 'GraphQL，因为它最适合动态生成开发上下文', score: 3 },
+      { label: 'gRPC，因为二进制协议天然比上下文协议更适合 AI 工具', score: 1 },
     ],
   },
   {
     id: 'professional-06',
     dimension: 'professional',
     prompt:
-      '如果当前 AI 输出只适合拿来辅助思考，而不适合推动执行，你最可能从哪一点看出来？',
+      '如果一个长文本摘要 Agent 的 BLEU 分数很高，哪种判断更稳？',
     options: [
-      { label: '它能提出方向，但不足以说明为什么现在就该做具体动作', score: 4 },
-      { label: '它写得不够正式，容易影响管理层印象', score: 2 },
-      { label: '它没有覆盖所有可能性，所以暂时不能看', score: 3 },
-      { label: '它不是人工写的，所以原则上不能用于执行', score: 1 },
+      { label: '可以直接上线，因为字面重合高就说明摘要质量稳定', score: 1 },
+      { label: '还需要人工或 LLM-as-a-Judge 评估语义一致性与幻觉风险', score: 4 },
+      { label: '只要再补一些 Few-Shot 样例，就可以替代后续验收', score: 2 },
+      { label: '只要把摘要输出变短，就不再需要单独评估了', score: 3 },
+    ],
+  },
+  {
+    id: 'professional-07',
+    dimension: 'professional',
+    prompt:
+      '售后业务部门希望“让 AI 直接给出下季度保养套餐和常规维修工时的定价”。作为产品经理，更合理的需求重构是什么？',
+    options: [
+      { label: '让模型直接输出门店级定价，区域经理只做抽检', score: 1 },
+      { label: '让模型基于历史工单、毛利和到店频次生成三套建议区间，再由售后运营与财务审批', score: 4 },
+      { label: '接入竞品报价和评价后，让模型直接生成统一终版价表', score: 2 },
+      { label: '先让模型自动做门店分群，再直接对高潜门店执行差异化调价', score: 3 },
+    ],
+    criticalRisk: 'boundary-blindness',
+  },
+  {
+    id: 'professional-08',
+    dimension: 'professional',
+    prompt:
+      '关于“私有化部署开源模型”和“直接调用云端闭源 API”，哪组判断更稳？',
+    options: [
+      { label: '私有化一定更便宜，云端一定更适合任何试点项目', score: 1 },
+      { label: '私有化更利于数据合规，但算力与运维更重；云端接入更快，但要处理隐私与合规边界', score: 4 },
+      { label: '两者只差部署位置，实际能力和风险几乎一样', score: 2 },
+      { label: '云端模型能力通常更强，所以私有化基本没有存在意义', score: 3 },
     ],
   },
   {
     id: 'ai-cognition-01',
     dimension: 'aiCognition',
     prompt:
-      '某团队说：“只要把内部文档接成 RAG，并让回答附来源，这个知识问答工具第一版就足够可靠了。”这个判断最容易忽略什么？',
+      'MoE（Mixture of Experts）架构近两年被大量采用，最核心的优势更接近哪一项？',
     options: [
-      { label: '有 RAG 和来源引用，也不代表答案已经适合直接执行或拍板', score: 4 },
-      { label: 'RAG 检索速度可能不够快，用户体验会下降', score: 2 },
-      { label: '只要来源够多，模型一般不会再出现 hallucination', score: 1 },
-      { label: '第一版范围太小，用户可能感受不到技术先进性', score: 3 },
+      { label: '在大参数规模下控制实际激活参数量，兼顾能力与推理效率', score: 4 },
+      { label: '天然解决幻觉问题，让模型几乎不再犯事实错误', score: 1 },
+      { label: '把上下文窗口无限拉长，长文场景不再需要检索', score: 2 },
+      { label: '让模型原生支持视频生成与多模态编辑', score: 3 },
     ],
-    criticalRisk: 'no-source-check',
   },
   {
     id: 'ai-cognition-02',
     dimension: 'aiCognition',
     prompt:
-      '一个同事想做多步自动化，他说：“我们直接上 agent 就行，反正 agent 会自己判断下一步。”你最想先追问哪一层限制？',
+      '团队想用历史客户工单来训练客服 Agent，其中包含姓名、电话和车牌号。送入云端 Embedding 模型前，最关键的合规动作是什么？',
     options: [
-      { label: '哪些步骤允许 agent 自主决定，哪些步骤必须有人接管', score: 4 },
-      { label: '现在用的是不是最新模型，能力够不够强', score: 2 },
-      { label: '是不是先把 prompt 写得更长一点，agent 就会更稳', score: 1 },
-      { label: '是否可以先增加更多可调用工具，让它覆盖更广场景', score: 3 },
+      { label: '先把 Top-K 调低，避免敏感字段被过多召回', score: 2 },
+      { label: '先做 PII 脱敏或去标识化，再进入向量化流程', score: 4 },
+      { label: '先换成更大的模型，因为大模型通常更会保护隐私', score: 1 },
+      { label: '先把字段顺序打乱，减少模型记住个人信息的概率', score: 3 },
     ],
-    criticalRisk: 'no-human-handoff',
+    criticalRisk: 'boundary-blindness',
   },
   {
     id: 'ai-cognition-03',
     dimension: 'aiCognition',
     prompt:
-      '有人说：“我们给模型加了 guardrails，所以高风险输出基本就控制住了。”这句话最可能制造什么伪安全感？',
+      '针对“门店终端离线运行的实时语音识别与简单意图分类”场景，更合适的模型策略是什么？',
     options: [
-      { label: '把输出边界控制误当成任务效果和业务可靠性已经得到保证', score: 4 },
-      { label: '让模型回答变短，用户觉得不够聪明', score: 2 },
-      { label: '让 fine-tuning 这类方法显得没有必要', score: 3 },
-      { label: '让 function calling 更难接入，开发效率会降低', score: 1 },
+      { label: '优先用端侧小模型，平衡延迟、资源占用和离线可用性', score: 4 },
+      { label: '直接上百亿参数模型，能力越强越不容易出错', score: 1 },
+      { label: '优先做 RAG，把全部制度资料接进去再考虑端侧约束', score: 2 },
+      { label: '先上多模态大模型，哪怕端侧资源紧张也更稳妥', score: 3 },
     ],
-    criticalRisk: 'boundary-blindness',
   },
   {
     id: 'ai-cognition-04',
     dimension: 'aiCognition',
     prompt:
-      '下面哪种情况更像“问题不在模型强不强，而在方法不对路”？',
+      '关于企业内部文本分类、标签归并这类简单任务，哪种判断更稳？',
     options: [
-      { label: '需要回答依赖内部资料的问题，却一直只靠 prompt 堆要求', score: 4 },
-      { label: '想让文案更自然，所以尝试换更新的模型', score: 2 },
-      { label: '想让表达更统一，所以调整输出格式要求', score: 3 },
-      { label: '想减少人工润色，所以多生成几版候选答案', score: 1 },
+      { label: '参数越大的模型性价比一定越高，因为泛化能力最强', score: 1 },
+      { label: '应先看任务复杂度、延迟和成本，小模型或传统方法有时更划算', score: 4 },
+      { label: '只要是中文场景，就应该统一使用最大模型避免边界问题', score: 2 },
+      { label: '只要把 Prompt 写够长，小模型和大模型的差别就可以忽略', score: 3 },
     ],
   },
   {
     id: 'ai-cognition-05',
     dimension: 'aiCognition',
     prompt:
-      '你在评估“自然语言查数据并触发固定动作”的工具。哪种做法更接近 function calling / tool calling 的合理价值？',
+      '如果 Agent 生成的内容可能有错，下面哪组 UI/UX 设计更有助于用户纠偏和自检？',
     options: [
-      { label: '让模型把自然语言请求映射成固定查询和固定动作，再把高风险动作交回人工确认', score: 4 },
-      { label: '让模型只要懂了意图，就可以自由决定调用哪些动作并直接执行', score: 1 },
-      { label: '让模型先回答一段完整解释，再由人自己猜它想调用什么', score: 2 },
-      { label: '让模型先接更多外部工具，覆盖广了以后再考虑权限和回退', score: 3 },
+      { label: '只放一个“重新生成”按钮，把界面做得足够干净', score: 2 },
+      { label: '提供重试、反馈入口和引用来源，让用户能追溯与纠错', score: 4 },
+      { label: '只加免责声明，提示“AI 可能犯错”即可', score: 1 },
+      { label: '默认隐藏低置信度回答，尽量避免用户看见不稳定输出', score: 3 },
     ],
-    criticalRisk: 'over-automation',
   },
   {
     id: 'ai-cognition-06',
     dimension: 'aiCognition',
     prompt:
-      '关于 Prompt Engineering、Context Engineering、evals 和 fine-tuning，哪种判断更稳？',
+      '把外部网页内容接进企业知识助手时，最容易被低估的安全风险是什么？',
     options: [
-      { label: '复杂任务往往不只是改提示词，还要补上下文、设计评估，再判断要不要调模型行为', score: 4 },
-      { label: '只要 prompt 写得足够细，大多数任务都不需要再考虑其他层', score: 1 },
-      { label: '只要先做 fine-tuning，评估和边界控制都可以往后放', score: 2 },
-      { label: '先把所有方法都上齐，通常比先判断问题在哪更保险', score: 3 },
+      { label: '网页内容太长会抬高 Embedding 成本，影响预算可控性', score: 2 },
+      { label: '网页里的 Prompt Injection 可能污染回答逻辑，甚至影响工具调用', score: 4 },
+      { label: '只要来源是内部收藏的网址，就不需要再做内容级清洗', score: 1 },
+      { label: '先把网页转成 PDF 再接入，基本就能规避绝大多数风险', score: 3 },
+    ],
+    criticalRisk: 'boundary-blindness',
+  },
+  {
+    id: 'ai-cognition-07',
+    dimension: 'aiCognition',
+    prompt:
+      '如果要做“客服质检 + 图片工单复核”试点，预算有限且请求复杂度差异很大，哪种模型策略更合理？',
+    options: [
+      { label: '所有请求统一走 GPT-5.4，减少路由和治理复杂度', score: 2 },
+      { label: '简单分类和抽取走轻量模型，跨模态高风险复核再路由给 GPT-5.4', score: 4 },
+      { label: '全部改用本地 7B 模型，先把成本压到最低再说', score: 3 },
+      { label: '先做 RAG，不需要优先区分模型能力层级', score: 1 },
+    ],
+  },
+  {
+    id: 'ai-cognition-08',
+    dimension: 'aiCognition',
+    prompt:
+      '以下哪类企业场景，传统 RPA 往往比基于大模型的 Agent 更稳定、更划算？',
+    options: [
+      { label: '阅读开放式客户邮件并判断潜在情绪和意图', score: 1 },
+      { label: '对模糊故障描述做多轮推理并生成跟进建议', score: 2 },
+      { label: '在固定系统界面中按规则执行重复点击、录入和搬运', score: 4 },
+      { label: '对跨渠道投诉内容做摘要并归纳潜在根因', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-01',
+    dimension: 'aiThinking',
+    prompt:
+      '业务部门要做一个“产值时光机”，分析过去三年的历史工单并找出潜在客户跟进机会。第一层更合理的 AI 任务拆解是什么？',
+    options: [
+      { label: '先做一个超长 Prompt，让模型直接给出商机名单', score: 1 },
+      { label: '拆成信息提取与推荐/打分两个子任务，再决定是否串联', score: 4 },
+      { label: '先把所有工单都拿去做微调，后续场景再慢慢追加', score: 2 },
+      { label: '先画 UI 和报表页面，模型能力可以在开发后期再补', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-02',
+    dimension: 'aiThinking',
+    prompt:
+      '为了同时控制大模型 API 成本和回答质量，在网关层引入 Semantic Router 后，哪种思路更合理？',
+    options: [
+      { label: '所有 Query 都发给最强模型，减少路由误判的可能性', score: 1 },
+      { label: '复杂推理与高风险任务路由给强模型，简单抽取路由给轻量模型', score: 4 },
+      { label: '只要是中文 Query 就统一走小模型，先保证单位成本最低', score: 2 },
+      { label: '随机分流流量，让系统自动找到最优策略即可', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-03',
+    dimension: 'aiThinking',
+    prompt:
+      '如果要把现有 RPA 系统与 AI Agent 结合，哪种协同方式更能发挥两者的优势？',
+    options: [
+      { label: 'Agent 解析非结构化输入并产出结构化指令，RPA 消费指令执行确定性步骤', score: 4 },
+      { label: 'RPA 先读取所有邮件做分类，Agent 再把分类结果润色成说明', score: 2 },
+      { label: 'Agent 直接接管旧系统操作，RPA 只负责记日志和截屏', score: 1 },
+      { label: 'RPA 负责主流程，只有碰到异常时才临时把片段丢给 Agent 判断', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-04',
+    dimension: 'aiThinking',
+    prompt:
+      '给大模型描述复杂业务规则时，为什么 Markdown 分级结构往往比大段混合文字更稳？',
+    options: [
+      { label: '因为结构化文本更利于模型定位层级、约束和条件关系', score: 4 },
+      { label: '因为 Markdown 会自动让模型进入更高推理模式', score: 1 },
+      { label: '因为大段文字只适用于英文，中文必须分级描述', score: 2 },
+      { label: '因为 Markdown 能显著缩短 Token 数量，所以准确率更高', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-05',
+    dimension: 'aiThinking',
+    prompt:
+      '在规划一个全新的 AI 产品时，哪组内容最值得被明确写进 PRD，而不能只放在研发口头约定里？',
+    options: [
+      { label: '数据与上下文来源说明，以及评估样本、验收边界和兜底策略', score: 4 },
+      { label: '更细的交互稿和页面状态机，模型部分可以沿用默认实现', score: 2 },
+      { label: '投放目标和增长指标，先把商业化闭环写完整', score: 1 },
+      { label: '竞品截图和品牌语气手册，先确保输出风格接近品牌', score: 3 },
+    ],
+  },
+  {
+    id: 'ai-thinking-06',
+    dimension: 'aiThinking',
+    prompt:
+      '你在设计退款 Agent。哪种系统方案最能在不显著拖慢流程的前提下降低误退款风险？',
+    options: [
+      { label: '所有退款都人工逐条处理，彻底取消自动化环节', score: 3 },
+      { label: '低风险规则内先给建议，高风险或超阈值场景必须人工确认', score: 4 },
+      { label: '把 Temperature 设为 0 并加强 Prompt，就可以直接自动退款', score: 1 },
+      { label: '让模型先给置信度，超过阈值就直接执行退款动作', score: 2 },
+    ],
+    criticalRisk: 'no-human-handoff',
+  },
+  {
+    id: 'ai-thinking-07',
+    dimension: 'aiThinking',
+    prompt:
+      '面对 10 万字的内部规范手册，如果单次处理成本太高，哪种系统设计更兼顾成本与答案可追溯性？',
+    options: [
+      { label: '预先切分建索引，按问题检索相关片段，再基于片段回答并附出处', score: 4 },
+      { label: '先压成超长总摘要，再让模型围绕摘要反复问答', score: 3 },
+      { label: '先微调一个小模型记住手册，再省去检索层', score: 2 },
+      { label: '只整理高频 FAQ，剩余问题统一让模型自由发挥', score: 1 },
+    ],
+  },
+  {
+    id: 'ai-thinking-08',
+    dimension: 'aiThinking',
+    prompt:
+      '你的 AI 应用上线后，内部员工大量输入“11111”“啊啊啊”这类无意义文本，导致 API 费用暴涨。最低成本且更可持续的拦截方案是什么？',
+    options: [
+      { label: '在进入大模型前加轻量规则或分类器，并配合速率限制直接拒答异常流量', score: 4 },
+      { label: '把这类请求统一切到最便宜模型，先压低单次调用成本', score: 3 },
+      { label: '只在前端增加提示和字数限制，默认用户会自我约束', score: 1 },
+      { label: '优先做缓存命中，命中失败后仍照常走大模型处理', score: 2 },
     ],
   },
 ];

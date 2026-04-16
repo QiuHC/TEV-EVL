@@ -31,31 +31,31 @@ const assessmentDurationSeconds = 10 * 60;
 
 const stageMeta = [
   {
-    label: '第 1 阶段 · AI思维能力',
-    description: '先看候选人如何拆任务、定边界、排优先级。',
+    label: '第 1 阶段 · 人机协作能力',
+    description: '先看候选人是否理解提示、工具调用、RAG 与 Agent 的落地方式。',
   },
   {
-    label: '第 2 阶段 · 人机协作能力',
-    description: '继续看候选人如何决定 AI 与人工各自负责什么。',
+    label: '第 2 阶段 · 专业能力',
+    description: '继续验证候选人对架构、数据处理、工具链与业务建模的基本功。',
   },
   {
-    label: '第 3 阶段 · 专业能力',
-    description: '进入业务材料与结果判断，确认候选人是否会被表面完整度误导。',
+    label: '第 3 阶段 · AI认知能力',
+    description: '再看候选人对模型边界、合规、安全与技术趋势的理解深度。',
   },
   {
-    label: '第 4 阶段 · AI认知能力',
-    description: '最后看候选人是否理解技术方案的边界、误用和伪安全感。',
+    label: '第 4 阶段 · AI思维能力',
+    description: '最后判断候选人是否具备拆解需求、系统取舍与风险预判的思维。',
   },
 ] as const;
 
 function getStageIndex(questionIndex: number) {
-  if (questionIndex < 10) {
+  if (questionIndex < 8) {
     return 0;
   }
-  if (questionIndex < 20) {
+  if (questionIndex < 16) {
     return 1;
   }
-  if (questionIndex < 26) {
+  if (questionIndex < 24) {
     return 2;
   }
   return 3;

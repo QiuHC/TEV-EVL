@@ -20,7 +20,7 @@ export function ProgressHeader({
   const progress = Math.min(questionIndex / totalQuestions, 1);
   const answeredQuestions = Math.max(questionIndex - 1, 0);
   const remainingQuestions = Math.max(totalQuestions - answeredQuestions, 0);
-  const estimatedTotalMinutes = 12;
+  const estimatedTotalMinutes = 10;
   const remainingMinutes = Math.max(
     1,
     Math.ceil((remainingQuestions / totalQuestions) * estimatedTotalMinutes),

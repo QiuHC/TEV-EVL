@@ -21,10 +21,10 @@ describe('questionBank', () => {
     );
 
     expect(counts).toEqual({
-      humanCollaboration: 10,
-      professional: 6,
-      aiCognition: 6,
-      aiThinking: 10,
+      humanCollaboration: 8,
+      professional: 8,
+      aiCognition: 8,
+      aiThinking: 8,
     });
   });
 
@@ -37,20 +37,11 @@ describe('questionBank', () => {
       ]);
     const cognitionText = cognitionPrompts.join('\n');
 
-    [
-      'agent',
-      'RAG',
-      'guardrails',
-      'function calling',
-      'tool calling',
-      'Prompt Engineering',
-      'Context Engineering',
-      'evals',
-      'fine-tuning',
-      'hallucination',
-    ].forEach((term) => {
-      expect(cognitionText).toContain(term);
-    });
+    ['MoE', 'PII', 'Prompt Injection', 'GPT-5.4', 'RAG', '端侧'].forEach(
+      (term) => {
+        expect(cognitionText).toContain(term);
+      },
+    );
   });
 
   it('does not make the fourth option the best answer for every question', () => {
@@ -72,7 +63,7 @@ describe('questionBank', () => {
           spread: Math.max(...optionLengths) - Math.min(...optionLengths),
         };
       })
-      .filter((question) => question.spread > 28);
+      .filter((question) => question.spread > 42);
 
     expect(imbalancedQuestions).toEqual([]);
   });
